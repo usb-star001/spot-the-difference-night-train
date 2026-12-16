@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Midnight Sleeper — Spot the Difference</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-title">THE MIDNIGHT SLEEPER</div>
+      <div class="brand-sub">spot the difference &middot; 10 scenes &middot; 70 differences</div>
+    </div>
+    <div class="hud-scene">
+      <div id="scene-name">Platform at Dusk</div>
+      <div id="scene-sub">The Midnight Sleeper waits under a violet sky</div>
+    </div>
+    <div class="hud-chips">
+      <div class="chip chip-found"><span class="chip-label">FOUND</span><span id="found-count">0/7</span></div>
+      <div class="chip chip-remaining"><span class="chip-label">REMAINING</span><span id="remaining-count">7</span></div>
+      <div class="chip chip-timer">
+        <span class="chip-label">TIME</span><span id="timer-text">3:00</span>
+        <span class="timer-track"><span id="timer-fill"></span></span>
+      </div>
+      <div class="chip"><span class="chip-label">SCORE</span><span id="score-text">0</span></div>
+      <div class="chip"><span class="chip-label">STREAK</span><span id="streak-text">0</span></div>
+      <div class="chip chip-mistakes"><span class="chip-label">MISTAKES</span><span id="mistakes-text">0</span></div>
+    </div>
+  </header>
+
+  <main id="stage">
+    <figure class="panel-frame">
+      <canvas id="panel-left" width="1120" height="800" aria-label="Left picture: click a difference"></canvas>
+      <figcaption>PICTURE A</figcaption>
+    </figure>
+    <div id="versus" aria-hidden="true">find<br>7</div>
+    <figure class="panel-frame">
+      <canvas id="panel-right" width="1120" height="800" aria-label="Right picture: click a difference"></canvas>
+      <figcaption>PICTURE B</figcaption>
+    </figure>
+    <canvas id="lens" width="180" height="180" hidden></canvas>
+
+    <section id="screen-title" class="overlay">
+      <div class="card card-wide">
+        <div class="card-kicker">A NIGHT-TRAIN SPOT-THE-DIFFERENCE GAME</div>
+        <h1>The Midnight Sleeper</h1>
+        <p class="card-lede">Ten carriages, halts and platforms on one overnight journey.
+          Each pair of pictures hides <strong>7 differences</strong> — <strong>70 in all</strong>.
+          Click a difference on either picture to mark it on both.</p>
+        <div class="card-stats">
+          <div><strong>10</strong><span>scenes</span></div>
+          <div><strong>7</strong><span>per scene</span></div>
+          <div><strong>70</strong><span>differences</span></div>
+          <div><strong>30</strong><span>stars to earn</span></div>
+        </div>
+        <div class="card-actions">
+          <button id="btn-play" class="btn btn-primary">Start the journey</button>
+          <button id="btn-levels-title" class="btn">Choose a scene</button>
+        </div>
+        <p class="card-help">Mouse or tap to mark &middot; arrow keys move the ring, Enter confirms &middot;
+          H hint &middot; M magnifier &middot; P pause. Wrong clicks cost 5 seconds.</p>
+      </div>
+    </section>
+
+    <section id="screen-levels" class="overlay" hidden>
+      <div class="card card-levels">
+        <div class="levels-head">
+          <div>
+            <div class="card-kicker">THE JOURNEY</div>
+            <h2>Choose a scene</h2>
+          </div>
+          <div class="levels-total">Total score <strong id="levels-total-score">0</strong> &middot; Stars <strong id="levels-total-stars">0/30</strong></div>
+        </div>
+        <div id="level-grid"></div>
+        <div class="card-actions">
+          <button id="btn-levels-back" class="btn">Back</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-paused" class="overlay" hidden>
+      <div class="card">
+        <div class="card-kicker">PAUSED</div>
+        <h2>The train waits</h2>
+        <p class="card-lede">The pictures are covered while you rest your eyes.</p>
+        <div class="card-actions">
+          <button id="btn-resume" class="btn btn-primary">Resume</button>
+          <button id="btn-pause-levels" class="btn">Scenes</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-won" class="overlay" hidden>
+      <div class="card">
+        <div class="card-kicker">SCENE COMPLETE</div>
+        <h2 id="won-title">All 7 differences found</h2>
+        <div id="won-stars" class="won-stars" aria-label="Stars earned"></div>
+        <table class="breakdown">
+          <tr><td>7 differences found</td><td id="bd-finds">700</td></tr>
+          <tr><td>Streak bonus</td><td id="bd-streak">0</td></tr>
+          <tr><td>Time bonus</td><td id="bd-time">0</td></tr>
+          <tr><td>Hints used</td><td id="bd-hints">0</td></tr>
+          <tr><td>Mistakes</td><td id="bd-mistakes">0</td></tr>
+          <tr class="breakdown-total"><td>Scene score</td><td id="bd-total">0</td></tr>
+        </table>
+        <div class="card-actions">
+          <button id="btn-next" class="btn btn-primary">Next scene</button>
+          <button id="btn-won-levels" class="btn">Scenes</button>
+          <button id="btn-won-replay" class="btn">Replay</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-timeup" class="overlay" hidden>
+      <div class="card">
+        <div class="card-kicker">TIME UP</div>
+        <h2 id="timeup-title">The train pulled away</h2>
+        <p class="card-lede" id="timeup-text">You found 0 of 7 differences.</p>
+        <div class="card-actions">
+          <button id="btn-retry" class="btn btn-primary">Try again</button>
+          <button id="btn-timeup-levels" class="btn">Scenes</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="controls">
+    <div id="message" role="status" aria-live="polite">Click a difference on either picture.</div>
+    <div class="control-buttons">
+      <button id="btn-hint" class="btn">Hint <span class="key">H</span></button>
+      <button id="btn-magnifier" class="btn">Magnifier <span class="key">M</span></button>
+      <button id="btn-pause" class="btn">Pause <span class="key">P</span></button>
+      <button id="btn-sound" class="btn">Sound on</button>
+      <button id="btn-levels" class="btn">Scenes</button>
+    </div>
+    <div class="controls-help">Arrows + Enter &middot; Tab switches picture &middot; wrong click &minus;5s</div>
+  </footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
